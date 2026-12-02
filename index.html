@@ -19,6 +19,9 @@
       --text-muted: #52635c;
       --border-soft: #dce6e1;
       --white: #ffffff;
+      --warn-bg: #fff8e6;
+      --warn-border: #d99b26;
+      --warn-text: #7a5200;
     }
 
     * {
@@ -41,7 +44,7 @@
     .topbar {
       background: linear-gradient(135deg, var(--green-dark), var(--green-main));
       color: var(--white);
-      padding: 16px 20px;
+      padding: 12px 16px;
       border-bottom: 3px solid var(--gold-main);
       position: sticky;
       top: 0;
@@ -55,73 +58,72 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--gold-main);
       color: var(--green-dark);
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
     }
 
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--gold-light);
     }
 
     .nav-links {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
     }
 
     .nav-links a {
       color: var(--white);
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      transition: background 0.2s ease;
+      background: rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
-      background: rgba(200, 157, 60, 0.28);
+      background: rgba(200, 157, 60, 0.3);
     }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 24px 16px 64px;
     }
 
     .hero {
       background: linear-gradient(145deg, var(--green-dark) 0%, var(--green-main) 68%, #227357 100%);
       color: var(--white);
       border-radius: 22px;
-      padding: 34px 26px;
+      padding: 28px 22px;
       border: 1.5px solid rgba(200, 157, 60, 0.55);
       box-shadow: 0 14px 32px rgba(15, 61, 46, 0.15);
-      margin-bottom: 18px;
+      margin-bottom: 28px;
     }
 
     .hero-tag {
@@ -129,17 +131,17 @@
       background: rgba(200, 157, 60, 0.2);
       color: var(--gold-light);
       border: 1px solid var(--gold-main);
-      padding: 4px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+      font-size: clamp(1.45rem, 3.6vw, 2.15rem);
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 span {
@@ -149,42 +151,14 @@
     .hero p {
       color: #e6f0ec;
       max-width: 740px;
-      font-size: 1rem;
-      margin-bottom: 22px;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
     }
 
     .hero-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-    }
-
-    .impact-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .impact-item {
-      background: var(--white);
-      border: 1px solid var(--border-soft);
-      border-right: 4px solid var(--gold-main);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: 0 4px 12px rgba(15, 61, 46, 0.04);
-    }
-
-    .impact-item strong {
-      display: block;
-      color: var(--green-dark);
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .impact-item span {
-      color: var(--text-muted);
-      font-size: 0.86rem;
     }
 
     .btn {
@@ -194,19 +168,18 @@
       gap: 8px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       border: none;
       border-radius: 10px;
-      padding: 11px 20px;
+      padding: 10px 18px;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.86rem;
-      margin-top: 12px;
+      padding: 7px 13px;
+      font-size: 0.83rem;
     }
 
     .btn:active {
@@ -230,10 +203,10 @@
     }
 
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: var(--green-dark);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -242,61 +215,70 @@
     .section-title::before {
       content: "";
       width: 6px;
-      height: 24px;
+      height: 22px;
       background: var(--gold-main);
       border-radius: 4px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 18px;
-      margin-bottom: 34px;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border-soft);
-      border-top: 4px solid var(--green-main);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 6px 18px rgba(15, 61, 46, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-badge {
-      display: inline-block;
-      background: var(--gold-light);
-      color: var(--green-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .advisor-box,
-    .tool-panel {
+    .panel {
       background: var(--white);
       border: 1.5px solid var(--gold-main);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 10px 26px rgba(15, 61, 46, 0.08);
-      margin-bottom: 34px;
+      margin-bottom: 30px;
+    }
+
+    .progress-banner {
+      background: var(--gold-light);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-info strong {
+      color: var(--green-dark);
+      font-size: 0.96rem;
+      display: block;
+    }
+
+    .progress-info span {
+      color: var(--text-main);
+      font-size: 0.84rem;
+      display: block;
+    }
+
+    .storage-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .source-alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .source-alert.fallback {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .source-alert.gemini {
+      background: var(--green-soft);
+      border: 1px solid var(--green-main);
+      color: var(--green-dark);
     }
 
     .quick-prompts {
@@ -324,14 +306,14 @@
     }
 
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
 
     label {
       display: block;
       font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
       color: var(--green-dark);
     }
 
@@ -340,8 +322,8 @@
     input[type="text"] {
       width: 100%;
       font-family: inherit;
-      font-size: 0.95rem;
-      padding: 12px;
+      font-size: 0.92rem;
+      padding: 11px;
       border: 1px solid var(--border-soft);
       border-radius: 10px;
       background: #fcfdfb;
@@ -356,15 +338,57 @@
       box-shadow: 0 0 0 3px rgba(25, 94, 71, 0.12);
     }
 
+    .lesson-card {
+      margin-top: 16px;
+      background: var(--green-soft);
+      border: 1px solid var(--border-soft);
+      border-right: 4px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .lesson-card h4 {
+      color: var(--green-dark);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .lesson-body {
+      white-space: pre-line;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+
+    .exercise-box {
+      margin-top: 16px;
+      background: #fcfdfb;
+      border: 1.5px dashed var(--green-main);
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .feedback-card {
+      margin-top: 14px;
+      background: #f2f8f5;
+      border: 1px solid var(--green-main);
+      border-right: 4px solid var(--green-main);
+      border-radius: 12px;
+      padding: 15px;
+      display: none;
+    }
+
     .response-box {
-      margin-top: 18px;
+      margin-top: 14px;
       background: var(--green-soft);
       border-right: 4px solid var(--gold-main);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       white-space: pre-line;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.8;
       color: var(--text-main);
       display: none;
@@ -376,11 +400,56 @@
       gap: 20px;
     }
 
+    .list-box {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fcfdfb;
+    }
+
+    .list-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tag-pill {
+      background: var(--gold-light);
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-pending {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--green-main);
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.85rem;
-      padding: 24px 16px;
+      padding: 22px 16px;
       border-top: 2px solid var(--gold-light);
       background: var(--white);
     }
@@ -397,190 +466,256 @@
         </div>
       </div>
       <nav class="nav-links">
-        <a href="#tracks">بوابة المرأة</a>
-        <a href="#advisor">المستشار الذكي AI</a>
-        <a href="#marketing-tool">تسويق الأعمال</a>
-        <a href="#clients">بوابة العميل والأمان</a>
+        <a href="#training">المعلم التفاعلي</a>
+        <a href="#marketing-safety">التسويق والأمان</a>
+        <a href="#network">الطلبات ومقدمات الخدمة</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="hero-tag">تمكين المرأة اقتصادياً ومهنياً • مدعوم بالذكاء الاصطناعي</span>
-      <h1>ابدئي رحلتكِ المهنية من المنزل مع <span>رِفد</span></h1>
+      <span class="hero-tag">رحلة متكاملة من المهارة إلى العميل بأمان</span>
+      <h1>حوّلي مهارتكِ من المنزل إلى خدمة موثوقة مع <span>رِفد</span></h1>
       <p>
-        منصة تربط النساء بفرص التعلم والعمل الرقمي، وتساعدهن على اكتساب مهارات عملية، وصياغة عروض وتسويق منتجاتهن وخدماتهن باحتراف، والتحقق من أمان الفرص، والتواصل مع العملاء وأصحاب المتاجر في بيئة موثوقة ومبسطة.
+        معلم تفاعلي يأخذكِ خطوة بخطوة من اختيار المهارة والتمرين اليومي وتصحيح إجاباتكِ إلى إنتاج نموذج عمل قابل للعرض على العملاء، مع أدوات تسويق وفحص أمان وملاءمة بين طلبات العملاء وتخصص مقدمات الخدمات.
       </p>
       <div class="hero-actions">
-        <a href="#advisor" class="btn btn-gold">تحدّثي مع المستشار الذكي</a>
-        <a href="#tracks" class="btn btn-outline">استكشفي المسارات</a>
+        <a href="#training" class="btn btn-gold">ابدئي رحلة التدريب</a>
+        <a href="#network" class="btn btn-outline">تصفحي الطلبات والخدمات</a>
       </div>
     </section>
 
-    <section class="impact-strip" aria-label="مؤشرات الأثر والقيمة">
-      <div class="impact-item">
-        <strong>تأهيل موجه من المنزل</strong>
-        <span>مسارات وخطط تطبيقية مختصرة تراعي وقت المرأة وظروفها.</span>
-      </div>
-      <div class="impact-item">
-        <strong>جاهزية العرض والبيع</strong>
-        <span>صياغة وصف منتجات وخدمات وعروض عمل قابلة للتنفيذ فوراً.</span>
-      </div>
-      <div class="impact-item">
-        <strong>حماية من العروض الوهمية</strong>
-        <span>تنبيهات ومعايير فحص مبكرة لتجنّب الاستغلال والوظائف غير الموثوقة.</span>
-      </div>
-    </section>
-
-    <section id="tracks">
-      <h2 class="section-title">بوابة المرأة — مسارات النمو والتمكين</h2>
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <span class="card-badge">01 • التعلّم التطبيقي</span>
-            <h3>اكتساب المهارات الرقمية والعملية</h3>
-            <p>خطط واضحة ومتدرجة تناسب وقتكِ وتؤهلكِ لتقديم خدمات رقمية أو حرفية مطلوبة من المنزل.</p>
+    <section id="training">
+      <h2 class="section-title">1. المعلم التفاعلي (الدرس، التمرين اليومي، وتصحيح الإجابة)</h2>
+      <div class="panel">
+        <div class="progress-banner" id="progress-banner">
+          <div class="progress-info">
+            <strong id="progress-stage">المرحلة الحالية: اكتشاف المهارة والبدء</strong>
+            <span id="progress-details">جلسات الدروس: 0 • الخطوة القادمة: اختاري مستواكِ ومجال التدريب لبدء الدرس الأول.</span>
+            <span class="storage-note">ملاحظة: البيانات محفوظة محلياً على متصفح جهازكِ الحالي وليست مشتركة بين جميع المستخدمين.</span>
           </div>
-          <button type="button" class="btn btn-green btn-sm" onclick="presetAdvisor('مهارة رقمية مناسبة للعمل من المنزل', 'أريد خطة عملية للبدء بمهارة مناسبة من المنزل مع تمرين تطبيقي أول.')">
-            ابدئي مسار المهارة
+          <button type="button" class="btn btn-outline btn-sm" style="color: var(--green-dark); border-color: var(--gold-main);" onclick="resetLearnerProgress()">
+            بدء رحلة جديدة
           </button>
-        </article>
+        </div>
 
-        <article class="card">
-          <div>
-            <span class="card-badge">02 • تسويق الأعمال</span>
-            <h3>عرض المنتجات والخدمات</h3>
-            <p>إبراز منتجاتكِ الحرفية أو مهاراتكِ المهنية بأسلوب مقنع يصل مباشرة إلى العملاء والمتاجر.</p>
-          </div>
-          <a href="#marketing-tool" class="btn btn-green btn-sm">
-            صمّمي وصف عرضكِ
-          </a>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="card-badge">03 • الأمان والتشبيك</span>
-            <h3>حماية المبتدئة والوصول للعملاء</h3>
-            <p>فحص مصداقية الفرص قبل التقديم وربط صاحبات المشاريع بالعملاء وأصحاب المتاجر بشكل آمن.</p>
-          </div>
-          <a href="#clients" class="btn btn-green btn-sm">
-            افحصي الفرص وبوابة العميل
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <section id="advisor">
-      <h2 class="section-title">المستشار الذكي لمنصة رِفد</h2>
-      <div class="advisor-box">
-        <div class="quick-prompts" aria-label="تجارب سريعة">
-          <button type="button" class="chip-btn" onclick="presetAdvisor('مهارة رقمية مناسبة للعمل من المنزل', 'لدي وقت محدود من المنزل وأريد مهارة رقمية عملية وخطة خطوة بخطوة.')">
-            مهارة رقمية من المنزل
+        <div class="quick-prompts">
+          <button type="button" class="chip-btn" onclick="presetLesson('مبتدئة لا تملك خبرة سابقة', 'الكتابة والترجمة وصياغة المحتوى', 'أريد درساً أول وتمريناً عملياً لإنتاج نموذج عمل قابل للعرض على العملاء.')">
+            مبتدئة: كتابة وترجمة
           </button>
-          <button type="button" class="chip-btn" onclick="presetAdvisor('خطة تسويق منتج أو خدمة', 'لدي خبرة في الخياطة والتفصيل وأريد خطة عملية لتسويق منتجاتي والوصول إلى عملاء ومتاجر.')">
-            تسويق الخياطة والمنتجات
+          <button type="button" class="chip-btn" onclick="presetLesson('لديها خبرة وتريد التطوير والتسويق', 'الخياطة والتفصيل والحرف المنزلية', 'لدي خبرة في الخياطة وأريد بناء نموذج عرض احترافي لمنتجاتي للعملاء والمتاجر.')">
+            لدي خبرة: خياطة ومنتجات
           </button>
-          <button type="button" class="chip-btn" onclick="presetAdvisor('فحص فرصة عمل وكشف الاحتيال', 'وصلني عرض عمل عن بُعد يطلب رسوماً مبدئية مقابل تفعيل الحساب، كيف أتحقق من أمانه؟')">
-            فحص عرض مشبوه
+          <button type="button" class="chip-btn" onclick="presetLesson('مبتدئة لا تملك خبرة سابقة', 'التعامل الآمن مع العملاء وفحص الفرص', 'أريد درساً وتمريناً عملياً حول كيفية التعامل الآمن مع العملاء وكشف العروض الوهمية.')">
+            التعامل الآمن والأمان
           </button>
         </div>
 
         <form id="advisor-form">
-          <div class="form-group">
-            <label for="goal-type">نوع الاستشارة المطلوبة</label>
-            <select id="goal-type">
-              <option value="مهارة رقمية مناسبة للعمل من المنزل">اقتراح مهارة رقمية مناسبة للعمل من المنزل</option>
-              <option value="خطة تسويق منتج أو خدمة">بناء خطة تسويق لمنتج أو خدمة</option>
-              <option value="فحص فرصة عمل وكشف الاحتيال">فحص فرصة عمل وكشف علامات الاحتيال</option>
-              <option value="التواصل مع العملاء والمتاجر">طريقة عرض الخدمة والوصول للعملاء والمتاجر</option>
-            </select>
+          <div class="two-col">
+            <div class="form-group">
+              <label for="learner-level">مستوى المتعلمة</label>
+              <select id="learner-level">
+                <option value="مبتدئة لا تملك خبرة سابقة">مبتدئة لا تملك خبرة سابقة</option>
+                <option value="لديها خبرة وتريد التطوير والتسويق">لديها خبرة وتريد التطوير والتسويق</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="training-field">مجال التدريب</label>
+              <select id="training-field">
+                <option value="اكتشاف مهارة مناسبة للعمل من المنزل">اكتشاف مهارة مناسبة للعمل من المنزل</option>
+                <option value="الكتابة والترجمة وصياغة المحتوى">الكتابة والترجمة وصياغة المحتوى</option>
+                <option value="الخياطة والتفصيل والحرف المنزلية">الخياطة والتفصيل والحرف المنزلية</option>
+                <option value="تنظيم البيانات والدعم الإداري عن بُعد">تنظيم البيانات والدعم الإداري عن بُعد</option>
+                <option value="التسويق وصياغة عروض الخدمات">التسويق وصياغة عروض الخدمات</option>
+                <option value="التعامل الآمن مع العملاء وفحص الفرص">التعامل الآمن مع العملاء وفحص الفرص</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="user-prompt">اكتبي سؤالكِ أو فكرتكِ هنا</label>
+            <label for="user-prompt">سؤالكِ أو هدفكِ من الدرس</label>
             <textarea
               id="user-prompt"
-              rows="4"
-              placeholder="مثال: لدي خبرة في الخياطة والتفصيل وأريد خطة عملية لتسويق منتجاتي والوصول إلى عملاء ومتاجر..."
+              rows="3"
+              placeholder="مثال: أريد خطة عملية للبدء من الصفر وبناء نموذج عمل أول أستطيع عرضه على العملاء..."
               required
             ></textarea>
           </div>
 
-          <button type="submit" id="submit-btn" class="btn btn-green">إرسال إلى المستشار الذكي</button>
+          <button type="submit" id="submit-btn" class="btn btn-green">بدء الدرس والتمرين التفاعلي</button>
         </form>
 
-        <div id="response-box" class="response-box"></div>
+        <div id="lesson-source-alert" class="source-alert"></div>
+
+        <div id="lesson-card" class="lesson-card">
+          <h4>الدرس والتمرين العملي</h4>
+          <div id="lesson-content" class="lesson-body"></div>
+        </div>
+
+        <div id="exercise-box" class="exercise-box">
+          <h4 style="color: var(--green-dark); margin-bottom: 6px;">تطبيق التمرين اليومي (أرسلي إجابتكِ للتقييم)</h4>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+            اكتبي تطبيقكِ للتمرين المطلوب أعلاه ليقوم المعلم بتقييمه مع نقاط ودرجة وملاحظات تطويرية.
+          </p>
+          <form id="exercise-form">
+            <div class="form-group">
+              <label for="exercise-answer">إجابتكِ على التمرين</label>
+              <textarea
+                id="exercise-answer"
+                rows="3"
+                placeholder="اكتبي إجابتكِ أو مسودة نموذج العمل هنا..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" id="grade-btn" class="btn btn-gold">إرسال الإجابة للتقييم</button>
+          </form>
+
+          <div id="feedback-source-alert" class="source-alert"></div>
+
+          <div id="feedback-card" class="feedback-card">
+            <h4 style="color: var(--green-dark); margin-bottom: 6px;">تقييم المعلم (الدرجة، النقاط، والملاحظات)</h4>
+            <div id="feedback-content" class="lesson-body"></div>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-soft); margin: 22px 0;" />
+
+        <h3>إضافة ملف مقدمة خدمة (بانتظار المراجعة والتحقق)</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px;">
+          يتم حفظ الملف محلياً بحالة <strong>بانتظار المراجعة</strong>؛ ولا يُعد موثقاً إلا بعد مراجعة حقيقية للمخرج والشروط.
+        </p>
+        <form id="provider-form">
+          <div class="two-col">
+            <div class="form-group">
+              <label for="provider-title">اسم مقدمة الخدمة أو المهارة</label>
+              <input type="text" id="provider-title" placeholder="مثال: سارة — ترجمة طبية وتوعوية" required />
+            </div>
+            <div class="form-group">
+              <label for="provider-specialty">التخصص ونقطة القوة</label>
+              <input type="text" id="provider-specialty" placeholder="مثال: ترجمة وصياغة محتوى توعوي — التزام بالموعد" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="provider-output">المخرج القابل للعرض أو نموذج العمل</label>
+            <input type="text" id="provider-output" placeholder="مثال: عيّنة ترجمة جاهزة + عرض خدمة واضح خلال 3 أيام" required />
+          </div>
+          <button type="submit" class="btn btn-gold">حفظ ملف مقدمة الخدمة (بانتظار المراجعة)</button>
+        </form>
+        <div id="provider-saved-note" class="status-note">تم حفظ الملف محلياً بحالة (بانتظار المراجعة).</div>
       </div>
     </section>
 
-    <section id="marketing-tool">
-      <h2 class="section-title">أداة تسويق الأعمال وصياغة العروض</h2>
-      <div class="tool-panel">
+    <section id="marketing-safety">
+      <h2 class="section-title">2. التسويق المخصص وفحص الأمان</h2>
+      <div class="panel">
         <div class="two-col">
           <div>
+            <h3>وصف تسويقي مخصص مستقل</h3>
             <div class="form-group">
-              <label for="service-name">اسم الخدمة أو المنتج</label>
-              <input type="text" id="service-name" placeholder="مثال: تفصيل عبايات وملابس منزلية حسب الطلب" />
+              <label for="service-name">الخدمة أو المنتج</label>
+              <input type="text" id="service-name" placeholder="مثال: تفصيل ملابس منزلية أو ترجمة نصوص" />
             </div>
             <div class="form-group">
-              <label for="target-audience">الفئة المستهدفة</label>
-              <input type="text" id="target-audience" placeholder="مثال: الأمهات وأصحاب المتاجر المحلية" />
+              <label for="target-audience">العميل المستهدف</label>
+              <input type="text" id="target-audience" placeholder="مثال: أصحاب المتاجر أو الأسر" />
             </div>
             <div class="form-group">
-              <label for="key-value">نقطة القوة أو الميزة الأساسية</label>
-              <input type="text" id="key-value" placeholder="مثال: دقة الخياطة، التزام بالمواعيد، وإمكانية التعديل" />
+              <label for="key-value">الميزة ومدة التنفيذ</label>
+              <input type="text" id="key-value" placeholder="مثال: جودة التنفيذ والتسليم خلال يومين" />
             </div>
-            <button type="button" class="btn btn-gold" onclick="generatePitch()">توليد نص العرض والوصف</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="ai-pitch-btn" class="btn btn-gold btn-sm" onclick="generateSmartPitch()">
+                توليد الوصف التسويقي
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" style="color: var(--green-dark); border-color: var(--border-soft);" onclick="copyPitch()">
+                نسخ الوصف
+              </button>
+            </div>
+            <div id="copy-status" class="status-note"></div>
+            <div id="pitch-source-alert" class="source-alert"></div>
+            <div id="pitch-output" class="response-box"></div>
           </div>
+
           <div>
-            <label>النص الجاهز للنسخ والإرسال</label>
-            <div id="pitch-output" class="response-box" style="display: block; margin-top: 0; min-height: 185px;">
-              اكتبي بيانات الخدمة أو المنتج على اليمين ثم اضغطي "توليد نص العرض والوصف" لتحصلي على صياغة جاهزة للعملاء والمتاجر.
+            <h3>تحليل مستقل لمؤشرات الأمان في نص العرض</h3>
+            <div class="form-group">
+              <label for="offer-text">نص العرض أو الرسالة</label>
+              <textarea
+                id="offer-text"
+                rows="5"
+                placeholder="الصقي نص عرض العمل أو الرسالة لفحص وجود رسوم مسبقة، وعود أرباح غير واقعية، أو طلب بيانات حساسة..."
+              ></textarea>
             </div>
+            <button type="button" id="ai-safety-btn" class="btn btn-green btn-sm" onclick="analyzeSmartSafety()">
+              تحليل مؤشرات الأمان
+            </button>
+            <div id="safety-source-alert" class="source-alert"></div>
+            <div id="safety-result" class="response-box"></div>
+            <p class="storage-note">
+              تنبيه: تحليل الأمان يقدّم مؤشرات تحذيرية فقط ولا يُعد ضماناً بأن العرض آمن.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="clients">
-      <h2 class="section-title">بوابة العميل وفحص أمان الفرص</h2>
-      <div class="tool-panel">
+    <section id="network">
+      <h2 class="section-title">3. ربط العملاء بمقدمات الخدمات (تخصص واحتياج مع تفسير)</h2>
+      <div class="panel">
         <div class="two-col">
           <div>
-            <h3>فحص سريع لمصداقية عرض أو طلب</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
-              اختاري المؤشرات الظاهرة في العرض أو الطلب لتقييم مستوى الحذر المطلوب قبل المتابعة.
-            </p>
-            <div class="form-group">
-              <label for="scam-check">ما الذي يميز هذا العرض أو الطلب؟</label>
-              <select id="scam-check">
-                <option value="safe">تفاصيل واضحة + اتفاق مكتوب على التسليم والدفع بعد الإنجاز</option>
-                <option value="upfront-fee">يطلب دفع رسوم أو اشتراك أو شراء أدوات قبل بدء العمل</option>
-                <option value="unrealistic">وعود بأرباح عالية جداً وسريعة مقابل مهام غامضة</option>
-              </select>
-            </div>
-            <button type="button" class="btn btn-green" onclick="checkOfferSafety()">فحص مستوى الأمان</button>
-            <div id="safety-result" class="response-box"></div>
-          </div>
-
-          <div>
-            <h3>بوابة العميل وصاحب المتجر (نموذج طلب)</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
-              تتيح للعملاء وأصحاب المتاجر تحديد احتياجهم بوضوح لتسهيل التواصل مع الكفاءات المؤهلة.
+            <h3>إضافة طلب عميل</h3>
+            <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 10px;">
+              الطلبات محفوظة محلياً على متصفح جهازكِ وليست مشتركة بين جميع المستخدمين.
             </p>
             <form id="client-request-form">
               <div class="form-group">
-                <label for="client-need">المهارة أو المنتج المطلوب</label>
-                <input type="text" id="client-need" placeholder="مثال: ترجمة ملفات توعوية أو تنفيذ طلبية خياطة" required />
+                <label for="client-name">اسم العميل أو الجهة</label>
+                <input type="text" id="client-name" placeholder="مثال: متجر أو مبادرة محلية" required />
               </div>
               <div class="form-group">
-                <label for="client-notes">تفاصيل التنفيذ والمدة المتوقعة</label>
-                <input type="text" id="client-notes" placeholder="مثال: التسليم خلال 4 أيام مع مراجعة نهائية" required />
+                <label for="client-need">الخدمة أو المهارة المطلوبة</label>
+                <input type="text" id="client-need" placeholder="مثال: ترجمة أو خياطة أو إعداد وصف منتجات" required />
               </div>
-              <button type="submit" class="btn btn-gold">تسجيل الطلب في المسودة</button>
+              <div class="form-group">
+                <label for="client-notes">المدة وشروط الاتفاق الواضحة</label>
+                <input type="text" id="client-notes" placeholder="مثال: خلال 3 أيام مع اتفاق واضح على التسليم" required />
+              </div>
+              <button type="submit" class="btn btn-gold">حفظ طلب العميل</button>
             </form>
-            <div id="client-result" class="response-box"></div>
+            <div id="client-saved-note" class="status-note">تم حفظ طلب العميل محلياً على جهازكِ.</div>
+          </div>
+
+          <div>
+            <h3>اختيار طلب وملاءمة التخصص</h3>
+            <div class="form-group">
+              <label for="active-request-select">اختاري طلب العميل لفحص الملاءمة</label>
+              <select id="active-request-select" onchange="renderProviders()"></select>
+            </div>
+            <div class="list-item">
+              <strong>آلية التقييم والملاءمة (حد أدنى للقبول):</strong>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
+                لا تُعرض نسبة مطابقة مضللة؛ بل يتم تقييم ملاءمة التخصص والمخرج مع الاحتياج (ملائم / غير ملائم لعدم كفاية التطابق) مع تفسير واضح للسبب، دون ادعاء أن المطابقة ذكية بالكامل.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-soft); margin: 22px 0;" />
+
+        <div class="two-col">
+          <div>
+            <h3>طلبات العملاء المحفوظة محلياً</h3>
+            <div id="client-requests-list" class="list-box"></div>
+          </div>
+
+          <div>
+            <h3>ملفات مقدمات الخدمات وملاءمتها للطلب</h3>
+            <div id="providers-list" class="list-box"></div>
+            <div id="match-box" class="response-box"></div>
           </div>
         </div>
       </div>
@@ -592,94 +727,630 @@
   </footer>
 
   <script>
-    const form = document.getElementById("advisor-form");
-    const goalSelect = document.getElementById("goal-type");
-    const promptInput = document.getElementById("user-prompt");
-    const submitBtn = document.getElementById("submit-btn");
-    const responseBox = document.getElementById("response-box");
+    const REQUESTS_KEY = "rifd_requests_v3";
+    const PROVIDERS_KEY = "rifd_providers_v3";
+    const LEARNER_STATE_KEY = "rifd_learner_state_v3";
+    const ADVISOR_ENDPOINTS = ["/api/advisor", "/.netlify/functions/advisor"];
+    const MIN_ACCEPTABLE_MATCH = 2;
 
-    function presetAdvisor(categoryValue, promptText) {
-      goalSelect.value = categoryValue;
-      promptInput.value = promptText;
-      document.getElementById("advisor").scrollIntoView({ behavior: "smooth" });
-      promptInput.focus();
+    const initialRequests = [
+      {
+        client: "مبادرة توعوية صحية",
+        need: "ترجمة وتنقيح ملخصات توعوية",
+        notes: "خلال 3 أيام — اتفاق واضح على التسليم بدون رسوم مسبقة"
+      },
+      {
+        client: "متجر ملابس منزلية",
+        need: "تجهيز وصف منتجات وتفصيل عيّنة",
+        notes: "خلال 4 أيام — تحديد المقاسات والمدة مسبقاً"
+      }
+    ];
+
+    const initialProviders = [
+      {
+        title: "مقدمة خدمة: ترجمة ومحتوى توعوي",
+        specialty: "الترجمة والصياغة وتنقيح النصوص التوعوية عن بُعد",
+        output: "عيّنة ترجمة جاهزة + تسليم منقح خلال 3 أيام",
+        verified: false
+      },
+      {
+        title: "مقدمة خدمة: خياطة وتفصيل وتسويق منتجات",
+        specialty: "خياطة وتفصيل ملابس منزلية وصياغة وصف المنتجات",
+        output: "نموذج تشطيب واضح + وصف منتج جاهز للعملاء والمتاجر",
+        verified: false
+      }
+    ];
+
+    function getLearnerState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LEARNER_STATE_KEY) || "null");
+        if (saved && typeof saved === "object") return saved;
+      } catch {}
+      return {
+        level: "مبتدئة لا تملك خبرة سابقة",
+        field: "اكتشاف مهارة مناسبة للعمل من المنزل",
+        progress: {
+          stage: "اكتشاف المهارة والبدء",
+          sessionsCount: 0,
+          completedSteps: [],
+          nextMilestone: "اختاري مستواكِ ومجال التدريب لبدء الدرس الأول"
+        },
+        lastLesson: "",
+        lastLessonSource: "",
+        lastConnectionStatus: "",
+        lastFeedback: "",
+        lastFeedbackSource: "",
+        lastFeedbackStatus: ""
+      };
     }
 
-    function generatePitch() {
-      const service = document.getElementById("service-name").value.trim() || "خدمة مهنية متقنة من المنزل";
-      const audience = document.getElementById("target-audience").value.trim() || "العملاء وأصحاب المتاجر";
-      const feature = document.getElementById("key-value").value.trim() || "الجودة والالتزام بالمواعيد";
-      const pitchBox = document.getElementById("pitch-output");
-
-      pitchBox.style.display = "block";
-      pitchBox.textContent =
-        `مرحباً، أقدّم عبر منصة رِفد: ${service}.\n` +
-        `• الفئة المستهدفة: ${audience}.\n` +
-        `• أبرز ما يميّز العمل معي: ${feature}.\n` +
-        `• آلية العمل: وضوح كامل في التفاصيل والمدة المتوقعة قبل البدء، وحرص تام على تسليم مخرج عملي يلبّي احتياجكِ.`;
+    function saveLearnerState(patch) {
+      const current = getLearnerState();
+      const updated = { ...current, ...patch };
+      localStorage.setItem(LEARNER_STATE_KEY, JSON.stringify(updated));
+      renderLearnerState();
+      return updated;
     }
 
-    function checkOfferSafety() {
-      const val = document.getElementById("scam-check").value;
-      const box = document.getElementById("safety-result");
-      box.style.display = "block";
-
-      if (val === "safe") {
-        box.textContent =
-          "مؤشر أمان جيد: وجود تفاصيل واضحة وآلية اتفاق محددة يعزز الموثوقية. يُنصح بتوثيق نطاق العمل وموعد التسليم ووسيلة الدفع بوضوح قبل البدء.";
-      } else if (val === "upfront-fee") {
-        box.textContent =
-          "تنبيه حذر مرتفع: طلب رسوم أو مبالغ مقدمة مقابل العمل أو تفعيل الحساب يُعد من أبرز علامات العروض غير الموثوقة. يُنصح بعدم تحويل أي مبلغ مالي والبحث عن جهة واضحة الموثوقية.";
+    function showSourceBanner(elementId, data) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.style.display = "block";
+      const statusText = data && data.connectionStatus ? ` (${data.connectionStatus})` : "";
+      if (data && data.aiGenerated === true) {
+        el.className = "source-alert gemini";
+        el.textContent = `حالة الاتصال: متصل بـ Gemini${statusText}.`;
       } else {
-        box.textContent =
-          "تنبيه حذر: الوعود المبالغ فيها بأرباح سريعة مقابل مهام غير محددة تستدعي التحقق الدقيق. اطلبي تفاصيل واضحة عن طبيعة العمل والجهة الطالبة قبل الالتزام.";
+        el.className = "source-alert fallback";
+        el.textContent = `حالة الاتصال: وضع بديل${statusText}.`;
       }
     }
+
+    function renderLearnerState() {
+      const state = getLearnerState();
+      const prog = state.progress || {};
+      const stageEl = document.getElementById("progress-stage");
+      const detailsEl = document.getElementById("progress-details");
+      const levelSelect = document.getElementById("learner-level");
+      const fieldSelect = document.getElementById("training-field");
+
+      if (state.level) levelSelect.value = state.level;
+      if (state.field) fieldSelect.value = state.field;
+
+      const stepsText =
+        Array.isArray(prog.completedSteps) && prog.completedSteps.length > 0
+          ? ` • الخطوات المنجزة: ${prog.completedSteps.join("، ")}`
+          : "";
+
+      stageEl.textContent = `المرحلة الحالية: ${prog.stage || "اكتشاف المهارة والبدء"}`;
+      detailsEl.textContent =
+        `جلسات الدروس: ${prog.sessionsCount || 0} • الخطوة القادمة: ${prog.nextMilestone || "بدء الدرس"}${stepsText}`;
+
+      if (state.lastLesson) {
+        document.getElementById("lesson-card").style.display = "block";
+        document.getElementById("lesson-content").textContent = state.lastLesson;
+        document.getElementById("exercise-box").style.display = "block";
+        showSourceBanner("lesson-source-alert", {
+          aiGenerated: state.lastLessonSource === "gemini",
+          connectionStatus: state.lastConnectionStatus
+        });
+      }
+
+      if (state.lastFeedback) {
+        document.getElementById("feedback-card").style.display = "block";
+        document.getElementById("feedback-content").textContent = state.lastFeedback;
+        showSourceBanner("feedback-source-alert", {
+          aiGenerated: state.lastFeedbackSource === "gemini",
+          connectionStatus: state.lastFeedbackStatus
+        });
+      }
+    }
+
+    function resetLearnerProgress() {
+      localStorage.removeItem(LEARNER_STATE_KEY);
+      document.getElementById("lesson-card").style.display = "none";
+      document.getElementById("exercise-box").style.display = "none";
+      document.getElementById("feedback-card").style.display = "none";
+      document.getElementById("lesson-source-alert").style.display = "none";
+      document.getElementById("feedback-source-alert").style.display = "none";
+      renderLearnerState();
+    }
+
+    function readList(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) {
+          localStorage.setItem(key, JSON.stringify(fallback));
+          return [...fallback];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeList(key, items) {
+      localStorage.setItem(key, JSON.stringify(items));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function callAdvisorAPI(payload) {
+      let lastError = null;
+      for (const endpoint of ADVISOR_ENDPOINTS) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.status === 404) {
+            lastError = new Error(`Endpoint not found: ${endpoint}`);
+            continue;
+          }
+          const data = await res.json();
+          if (!res.ok || !data.reply) {
+            throw new Error(data.error || "تعذر استلام الرد");
+          }
+          return data;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("تعذر الاتصال");
+    }
+
+    function presetLesson(levelVal, fieldVal, promptText) {
+      document.getElementById("learner-level").value = levelVal;
+      document.getElementById("training-field").value = fieldVal;
+      document.getElementById("user-prompt").value = promptText;
+      document.getElementById("training").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("user-prompt").focus();
+    }
+
+    function populateRequestSelector(requests) {
+      const select = document.getElementById("active-request-select");
+      if (!select) return;
+      if (!requests.length) {
+        select.innerHTML = `<option value="">لا توجد طلبات محفوظة حالياً</option>`;
+        return;
+      }
+      const prevIndex = Number(select.value) || 0;
+      select.innerHTML = requests
+        .map(
+          (r, idx) =>
+            `<option value="${idx}">${escapeHtml(r.client)} — ${escapeHtml(r.need)}</option>`
+        )
+        .join("");
+      select.value = String(Math.min(prevIndex, requests.length - 1));
+    }
+
+    function tokenizeArabic(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/[^\u0621-\u064Aa-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .map((w) => w.replace(/^(ال|و|ف|ب|ك|ل)/, ""))
+        .filter((w) => w.length >= 3);
+    }
+
+    function evaluateCompatibility(requestObj, providerObj) {
+      if (!requestObj) {
+        return {
+          acceptable: false,
+          matchedCount: 0,
+          reason: "لا يوجد طلب عميل محدد لمقارنة التخصص معه."
+        };
+      }
+      const reqTokens = new Set(tokenizeArabic(`${requestObj.need || ""} ${requestObj.notes || ""}`));
+      const provTokens = new Set(
+        tokenizeArabic(`${providerObj.title || ""} ${providerObj.specialty || ""} ${providerObj.output || ""}`)
+      );
+      const matched = Array.from(reqTokens).filter((w) => provTokens.has(w));
+      const acceptable = matched.length >= MIN_ACCEPTABLE_MATCH;
+
+      if (acceptable) {
+        return {
+          acceptable: true,
+          matchedCount: matched.length,
+          reason: `ملائم مبدئياً: تطابق في (${matched.join("، ")}) بين احتياج العميل وتخصص/مخرج مقدمة الخدمة.`
+        };
+      }
+
+      return {
+        acceptable: false,
+        matchedCount: matched.length,
+        reason:
+          matched.length > 0
+            ? `غير ملائم حالياً (تطابق محدود في: ${matched.join("، ")} فقط؛ الحد الأدنى المطلوب هو ${MIN_ACCEPTABLE_MATCH} عناصر مشتركة).`
+            : `غير ملائم حالياً: لا يوجد تطابق واضح بين كلمات الاحتياج وتخصص مقدمة الخدمة (${providerObj.specialty}).`
+      };
+    }
+
+    function renderRequests() {
+      const el = document.getElementById("client-requests-list");
+      const items = readList(REQUESTS_KEY, initialRequests);
+      populateRequestSelector(items);
+
+      if (!items.length) {
+        el.innerHTML = `<div class="list-item" style="color: var(--text-muted); font-size: 0.88rem;">لا توجد طلبات محفوظة حالياً على هذا الجهاز.</div>`;
+        return;
+      }
+
+      el.innerHTML = items
+        .map(
+          (r, i) => `
+          <div class="list-item">
+            <div class="list-item-head">
+              <strong>${escapeHtml(r.need)}</strong>
+              <span class="tag-pill">طلب #${i + 1}</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              العميل: ${escapeHtml(r.client)} • ${escapeHtml(r.notes)}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderProviders() {
+      const el = document.getElementById("providers-list");
+      const requests = readList(REQUESTS_KEY, initialRequests);
+      const providers = readList(PROVIDERS_KEY, initialProviders);
+      const selectedIdx = Number(document.getElementById("active-request-select")?.value) || 0;
+      const activeRequest = requests[selectedIdx] || null;
+
+      if (!providers.length) {
+        el.innerHTML = `<div class="list-item" style="color: var(--text-muted); font-size: 0.88rem;">لا توجد ملفات مقدمات خدمات محفوظة حالياً على هذا الجهاز.</div>`;
+        return;
+      }
+
+      const evaluated = providers.map((p, originalIndex) => ({
+        ...p,
+        originalIndex,
+        compat: evaluateCompatibility(activeRequest, p)
+      }));
+
+      evaluated.sort((a, b) => Number(b.compat.acceptable) - Number(a.compat.acceptable) || b.compat.matchedCount - a.compat.matchedCount);
+
+      el.innerHTML = evaluated
+        .map(
+          (p) => `
+          <div class="list-item">
+            <div class="list-item-head">
+              <strong>${escapeHtml(p.title)}</strong>
+              <span class="tag-pill ${p.compat.acceptable ? "" : "tag-pending"}">${p.compat.acceptable ? "ملائم مبدئياً" : "غير ملائم حالياً"}</span>
+            </div>
+            <div style="margin-bottom: 6px;">
+              <span class="tag-pill ${p.verified ? "" : "tag-pending"}">${p.verified ? "تمت مراجعته" : "بانتظار المراجعة"}</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">
+              التخصص: ${escapeHtml(p.specialty)}
+            </div>
+            <div style="font-size: 0.84rem; color: var(--green-dark); margin-bottom: 4px;">
+              المخرج: ${escapeHtml(p.output)}
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">
+              السبب: ${escapeHtml(p.compat.reason)}
+            </div>
+            <button type="button" class="btn btn-green btn-sm" onclick="connectWithProvider(${p.originalIndex}, ${selectedIdx})">
+              تفاصيل التواصل والربط
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function connectWithProvider(providerIndex, requestIndex) {
+      const providers = readList(PROVIDERS_KEY, initialProviders);
+      const requests = readList(REQUESTS_KEY, initialRequests);
+      const p = providers[providerIndex];
+      const reqObj = requests[requestIndex] || null;
+      const compat = evaluateCompatibility(reqObj, p);
+      const box = document.getElementById("match-box");
+      box.style.display = "block";
+
+      box.textContent =
+        `ملخص الربط مع (${p.title}):\n` +
+        `• حالة الملاءمة: ${compat.acceptable ? "ملائم مبدئياً" : "غير ملائم حالياً"} — ${compat.reason}\n` +
+        `• حالة ملف مقدمة الخدمة: ${p.verified ? "تمت مراجعته" : "بانتظار المراجعة"} (المخرج: ${p.output})\n` +
+        (reqObj
+          ? `• الطلب المحدد: (${reqObj.client} — ${reqObj.need} | ${reqObj.notes})\n`
+          : "") +
+        `• صياغة تواصل مقترحة: "مرحباً، اطّلعتُ على ملف (${p.title}) عبر منصة رِفد، ونود مناقشة مدى ملاءمة التخصص والمخرج والاتفاق بوضوح على التنفيذ."`;
+    }
+
+    document.getElementById("advisor-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const level = document.getElementById("learner-level").value;
+      const field = document.getElementById("training-field").value;
+      const promptText = document.getElementById("user-prompt").value.trim();
+      if (!promptText) return;
+
+      const submitBtn = document.getElementById("submit-btn");
+      const lessonCard = document.getElementById("lesson-card");
+      const lessonContent = document.getElementById("lesson-content");
+      const state = getLearnerState();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري إعداد الدرس...";
+      lessonCard.style.display = "block";
+      lessonContent.textContent = "يتم الآن إعداد الدرس والتمرين العملي...";
+
+      try {
+        const data = await callAdvisorAPI({
+          action: "lesson",
+          category: field,
+          level,
+          field,
+          prompt: promptText,
+          progress: state.progress
+        });
+        lessonContent.textContent = data.reply;
+        document.getElementById("exercise-box").style.display = "block";
+        showSourceBanner("lesson-source-alert", data);
+
+        saveLearnerState({
+          level,
+          field,
+          progress: data.progress || state.progress,
+          lastLesson: data.reply,
+          lastLessonSource: data.aiGenerated ? "gemini" : "fallback",
+          lastConnectionStatus: data.connectionStatus || ""
+        });
+      } catch {
+        const fallbackText =
+          "تعذر الاتصال بخدمة المستشار حالياً؛ هذا درس إرشادي بديل:\n" +
+          `1. ابدئي في مجال (${field}) بما يناسب مستوى (${level}) وبأدوات خفيفة على الهاتف.\n` +
+          "2. التمرين: اكتبي مسودة قصيرة توضّح الخدمة أو المخرج والمدة المتوقعة دون وعود بدخل مضمون.";
+        const connMsg = "تعذر الاتصال";
+        lessonContent.textContent = fallbackText;
+        document.getElementById("exercise-box").style.display = "block";
+        showSourceBanner("lesson-source-alert", { aiGenerated: false, connectionStatus: connMsg });
+
+        saveLearnerState({
+          level,
+          field,
+          lastLesson: fallbackText,
+          lastLessonSource: "fallback",
+          lastConnectionStatus: connMsg
+        });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "بدء الدرس والتمرين التفاعلي";
+      }
+    });
+
+    document.getElementById("exercise-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const answer = document.getElementById("exercise-answer").value.trim();
+      if (!answer) return;
+
+      const gradeBtn = document.getElementById("grade-btn");
+      const feedbackCard = document.getElementById("feedback-card");
+      const feedbackContent = document.getElementById("feedback-content");
+      const state = getLearnerState();
+
+      gradeBtn.disabled = true;
+      gradeBtn.textContent = "جاري التقييم...";
+      feedbackCard.style.display = "block";
+      feedbackContent.textContent = "يقوم المعلم بتقييم إجابتكِ وإعداد النقاط والدرجة...";
+
+      try {
+        const data = await callAdvisorAPI({
+          action: "grade",
+          category: state.field,
+          level: state.level,
+          field: state.field,
+          previousLesson: state.lastLesson,
+          exerciseAnswer: answer,
+          prompt: answer,
+          progress: state.progress
+        });
+        feedbackContent.textContent = data.reply;
+        showSourceBanner("feedback-source-alert", data);
+
+        saveLearnerState({
+          progress: data.progress || state.progress,
+          lastFeedback: data.reply,
+          lastFeedbackSource: data.aiGenerated ? "gemini" : "fallback",
+          lastFeedbackStatus: data.connectionStatus || ""
+        });
+      } catch {
+        const fallbackGrade =
+          "تعذر الاتصال المباشر؛ هذا تقييم إرشادي بديل:\n" +
+          "• الدرجة الإرشادية: 65 / 100.\n" +
+          "• نقاط القوة: وجود صياغة تطبيقية للتمرين.\n" +
+          "• التحسين: وضّحي المخرج النهائي، المدة المتوقعة، وخلو العرض من الرسوم المسبقة أو البيانات الحساسة.";
+        const connMsg = "تعذر الاتصال";
+        feedbackContent.textContent = fallbackGrade;
+        showSourceBanner("feedback-source-alert", { aiGenerated: false, connectionStatus: connMsg });
+
+        saveLearnerState({
+          lastFeedback: fallbackGrade,
+          lastFeedbackSource: "fallback",
+          lastFeedbackStatus: connMsg
+        });
+      } finally {
+        gradeBtn.disabled = false;
+        gradeBtn.textContent = "إرسال الإجابة للتقييم";
+      }
+    });
+
+    document.getElementById("provider-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("provider-title").value.trim();
+      const specialty = document.getElementById("provider-specialty").value.trim();
+      const output = document.getElementById("provider-output").value.trim();
+      if (!title || !specialty || !output) return;
+
+      const items = readList(PROVIDERS_KEY, initialProviders);
+      items.unshift({ title, specialty, output, verified: false });
+      writeList(PROVIDERS_KEY, items);
+
+      e.target.reset();
+      renderProviders();
+
+      const note = document.getElementById("provider-saved-note");
+      note.style.display = "block";
+      setTimeout(() => {
+        note.style.display = "none";
+      }, 2500);
+    });
 
     document.getElementById("client-request-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      const client = document.getElementById("client-name").value.trim();
       const need = document.getElementById("client-need").value.trim();
       const notes = document.getElementById("client-notes").value.trim();
-      const box = document.getElementById("client-result");
-      box.style.display = "block";
-      box.textContent =
-        `تم تجهيز مسودة طلب العميل:\n• المطلوب: ${need}\n• التفاصيل: ${notes}\n• الحالة: جاهز للمراجعة والتنسيق مع المستقلات المؤهلات.`;
+      if (!client || !need || !notes) return;
+
+      const items = readList(REQUESTS_KEY, initialRequests);
+      items.unshift({ client, need, notes });
+      writeList(REQUESTS_KEY, items);
+
+      e.target.reset();
+      renderRequests();
+      renderProviders();
+
+      const note = document.getElementById("client-saved-note");
+      note.style.display = "block";
+      setTimeout(() => {
+        note.style.display = "none";
+      }, 2500);
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const promptText = promptInput.value.trim();
-      if (!promptText) return;
+    async function generateSmartPitch() {
+      const service = document.getElementById("service-name").value.trim() || "خدمة أو منتج منزلي";
+      const audience = document.getElementById("target-audience").value.trim() || "العملاء والمتاجر";
+      const value = document.getElementById("key-value").value.trim() || "جودة التنفيذ والالتزام بالموعد";
+      const btn = document.getElementById("ai-pitch-btn");
+      const out = document.getElementById("pitch-output");
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري إعداد الاستشارة...";
-      responseBox.style.display = "block";
-      responseBox.textContent = "يتم الآن تحليل طلبكِ عبر المستشار الذكي لمنصة رِفد...";
+      btn.disabled = true;
+      btn.textContent = "جاري الصياغة...";
+      out.style.display = "block";
+      out.textContent = "يتم إعداد وصف تسويقي مخصص...";
+
+      const pitchPrompt = `الخدمة أو المنتج: ${service}\nالفئة المستهدفة: ${audience}\nنقطة القوة ومدة التنفيذ: ${value}`;
 
       try {
-        const res = await fetch("/api/advisor", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            category: goalSelect.value,
-            prompt: promptText
-          })
+        const data = await callAdvisorAPI({
+          action: "marketing",
+          category: "تسويق مستقل",
+          prompt: pitchPrompt
         });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || "تعذر إتمام الطلب.");
-        }
-
-        responseBox.textContent = data.reply || "تم تجهيز الخطة بنجاح.";
+        out.textContent = data.reply;
+        showSourceBanner("pitch-source-alert", data);
       } catch {
-        responseBox.textContent =
-          "تم تجهيز إرشاد أولي سريع:\n1. حدّدي هدفكِ الأساسي بوضوح (تعلم مهارة، تسويق منتج/خدمة، أو فحص فرصة عمل).\n2. ابدأي بخطوة تطبيقية صغيرة ومحددة المدة.\n3. تحقّقي من وضوح الاتفاق وأمان الجهة قبل أي التزام.";
+        out.textContent =
+          `وصف تسويقي بديل:\nأقدّم عبر منصة رِفد (${service}) لـ (${audience})، مع التركيز على (${value}) والاتفاق الواضح على المدة والتسليم دون وعود بدخل مضمون.`;
+        showSourceBanner("pitch-source-alert", {
+          aiGenerated: false,
+          connectionStatus: "تعذر الاتصال"
+        });
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "إرسال إلى المستشار الذكي";
+        btn.disabled = false;
+        btn.textContent = "توليد الوصف التسويقي";
       }
-    });
+    }
+
+    async function copyPitch() {
+      const out = document.getElementById("pitch-output");
+      const note = document.getElementById("copy-status");
+      const text = out.textContent.trim();
+      note.style.display = "block";
+
+      if (!text || out.style.display === "none") {
+        note.style.color = "var(--warn-text)";
+        note.textContent = "لا يوجد وصف مولّد لنسخه بعد.";
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          note.style.color = "var(--green-main)";
+          note.textContent = "تم نسخ الوصف التسويقي بنجاح.";
+        } else {
+          throw new Error("Clipboard unavailable");
+        }
+      } catch {
+        note.style.color = "var(--warn-text)";
+        note.textContent = "تعذر النسخ التلقائي على هذا المتصفح؛ يرجى تحديد النص ونسخه يدوياً.";
+      }
+
+      setTimeout(() => {
+        note.style.display = "none";
+      }, 3000);
+    }
+
+    async function analyzeSmartSafety() {
+      const raw = document.getElementById("offer-text").value.trim();
+      const btn = document.getElementById("ai-safety-btn");
+      const out = document.getElementById("safety-result");
+      out.style.display = "block";
+
+      if (!raw) {
+        out.textContent = "يرجى لصق نص العرض أو الرسالة أولاً لتحليل المؤشرات التحذيرية.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "جاري الفحص...";
+      out.textContent = "يتم فحص المؤشرات التحذيرية في نص العرض...";
+
+      const disclaimer =
+        "\n• تنبيه: هذه مؤشرات تحذيرية فقط ولا يُعد الفحص ضماناً بأن العرض آمن.";
+
+      try {
+        const data = await callAdvisorAPI({
+          action: "safety",
+          category: "فحص أمان مستقل",
+          prompt: raw
+        });
+        out.textContent = `${data.reply}${disclaimer}`;
+        showSourceBanner("safety-source-alert", data);
+      } catch {
+        const flags = [];
+        if (/(رسوم|دفع مقدم|اشتراك|تفعيل|شراء|حوالة|مبلغ مسبق|fee|deposit)/i.test(raw)) {
+          flags.push("طلب رسوم أو دفعات مسبقة قبل بدء العمل.");
+        }
+        if (/(ربح سريع|أرباح ضخمة|مضمون|دخل خيالي|بدون خبرة.*مبالغ)/i.test(raw)) {
+          flags.push("وعود بأرباح عالية أو سريعة أو دخل مضمون.");
+        }
+        if (/(كلمة المرور|رقم الحساب|بطاقة|هوية|جواز|otp|رمز التحقق|password|iban)/i.test(raw)) {
+          flags.push("طلب بيانات شخصية أو حسابية أو أمنية حساسة.");
+        }
+        out.textContent =
+          (flags.length > 0
+            ? `مؤشرات تحذيرية مرصودة (${flags.length}):\n` +
+              flags.map((f, i) => `${i + 1}. ${f}`).join("\n") +
+              "\n• التوصية: تجنّبي تحويل أي أموال أو مشاركة بيانات حساسة وتحققي من هوية الجهة."
+            : "لم تظهر مؤشرات تحذيرية صريحة في النص المدخل، ومع ذلك يُنصح بتوثيق الشروط والمدة وآلية الدفع والتحقق من هوية الجهة.") +
+          disclaimer;
+        showSourceBanner("safety-source-alert", {
+          aiGenerated: false,
+          connectionStatus: "تعذر الاتصال"
+        });
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تحليل مؤشرات الأمان";
+      }
+    }
+
+    renderLearnerState();
+    renderRequests();
+    renderProviders();
   </script>
 </body>
 </html>

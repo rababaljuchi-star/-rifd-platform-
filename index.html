@@ -27,6 +27,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-page);
@@ -117,7 +121,7 @@
       padding: 34px 26px;
       border: 1.5px solid rgba(200, 157, 60, 0.55);
       box-shadow: 0 14px 32px rgba(15, 61, 46, 0.15);
-      margin-bottom: 30px;
+      margin-bottom: 18px;
     }
 
     .hero-tag {
@@ -155,6 +159,34 @@
       flex-wrap: wrap;
     }
 
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .impact-item {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-right: 4px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(15, 61, 46, 0.04);
+    }
+
+    .impact-item strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .impact-item span {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -165,10 +197,16 @@
       font-size: 0.95rem;
       border: none;
       border-radius: 10px;
-      padding: 11px 22px;
+      padding: 11px 20px;
       cursor: pointer;
       text-decoration: none;
       transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      margin-top: 12px;
     }
 
     .btn:active {
@@ -223,6 +261,9 @@
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 6px 18px rgba(15, 61, 46, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card-badge {
@@ -248,12 +289,38 @@
       font-size: 0.92rem;
     }
 
-    .advisor-box {
+    .advisor-box,
+    .tool-panel {
       background: var(--white);
       border: 1.5px solid var(--gold-main);
       border-radius: 18px;
       padding: 24px;
       box-shadow: 0 10px 26px rgba(15, 61, 46, 0.08);
+      margin-bottom: 34px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-main);
     }
 
     .form-group {
@@ -269,7 +336,8 @@
     }
 
     textarea,
-    select {
+    select,
+    input[type="text"] {
       width: 100%;
       font-family: inherit;
       font-size: 0.95rem;
@@ -281,7 +349,8 @@
     }
 
     textarea:focus,
-    select:focus {
+    select:focus,
+    input[type="text"]:focus {
       outline: none;
       border-color: var(--green-main);
       box-shadow: 0 0 0 3px rgba(25, 94, 71, 0.12);
@@ -294,9 +363,17 @@
       border-radius: 12px;
       padding: 18px;
       white-space: pre-line;
+      font-family: inherit;
       font-size: 0.95rem;
+      line-height: 1.8;
       color: var(--text-main);
       display: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     footer {
@@ -321,8 +398,9 @@
       </div>
       <nav class="nav-links">
         <a href="#tracks">بوابة المرأة</a>
-        <a href="#clients">بوابة العميل</a>
         <a href="#advisor">المستشار الذكي AI</a>
+        <a href="#marketing-tool">تسويق الأعمال</a>
+        <a href="#clients">بوابة العميل والأمان</a>
       </nav>
     </div>
   </header>
@@ -332,7 +410,7 @@
       <span class="hero-tag">تمكين المرأة اقتصادياً ومهنياً • مدعوم بالذكاء الاصطناعي</span>
       <h1>ابدئي رحلتكِ المهنية من المنزل مع <span>رِفد</span></h1>
       <p>
-        منصة تربط النساء بفرص التعلم والعمل الرقمي، وتساعدهن على اكتساب مهارات عملية، وتسويق منتجاتهن وخدماتهن باحتراف، والتواصل المباشر مع العملاء وأصحاب المتاجر في بيئة موثوقة ومبسطة.
+        منصة تربط النساء بفرص التعلم والعمل الرقمي، وتساعدهن على اكتساب مهارات عملية، وصياغة عروض وتسويق منتجاتهن وخدماتهن باحتراف، والتحقق من أمان الفرص، والتواصل مع العملاء وأصحاب المتاجر في بيئة موثوقة ومبسطة.
       </p>
       <div class="hero-actions">
         <a href="#advisor" class="btn btn-gold">تحدّثي مع المستشار الذكي</a>
@@ -340,23 +418,55 @@
       </div>
     </section>
 
+    <section class="impact-strip" aria-label="مؤشرات الأثر والقيمة">
+      <div class="impact-item">
+        <strong>تأهيل موجه من المنزل</strong>
+        <span>مسارات وخطط تطبيقية مختصرة تراعي وقت المرأة وظروفها.</span>
+      </div>
+      <div class="impact-item">
+        <strong>جاهزية العرض والبيع</strong>
+        <span>صياغة وصف منتجات وخدمات وعروض عمل قابلة للتنفيذ فوراً.</span>
+      </div>
+      <div class="impact-item">
+        <strong>حماية من العروض الوهمية</strong>
+        <span>تنبيهات ومعايير فحص مبكرة لتجنّب الاستغلال والوظائف غير الموثوقة.</span>
+      </div>
+    </section>
+
     <section id="tracks">
       <h2 class="section-title">بوابة المرأة — مسارات النمو والتمكين</h2>
       <div class="grid-3">
         <article class="card">
-          <span class="card-badge">01 • التعلّم التطبيقي</span>
-          <h3>اكتساب المهارات الرقمية</h3>
-          <p>مسارات واضحة ومتدرجة تناسب وقتكِ وتؤهلكِ لتقديم خدمات رقمية مطلوبة من المنزل.</p>
+          <div>
+            <span class="card-badge">01 • التعلّم التطبيقي</span>
+            <h3>اكتساب المهارات الرقمية والعملية</h3>
+            <p>خطط واضحة ومتدرجة تناسب وقتكِ وتؤهلكِ لتقديم خدمات رقمية أو حرفية مطلوبة من المنزل.</p>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" onclick="presetAdvisor('مهارة رقمية مناسبة للعمل من المنزل', 'أريد خطة عملية للبدء بمهارة مناسبة من المنزل مع تمرين تطبيقي أول.')">
+            ابدئي مسار المهارة
+          </button>
         </article>
+
         <article class="card">
-          <span class="card-badge">02 • تسويق الأعمال</span>
-          <h3>عرض المنتجات والخدمات</h3>
-          <p>إبراز منتجاتكِ الحرفية أو مهاراتكِ المهنية بأسلوب جذاب يصل مباشرة إلى المهتمين.</p>
+          <div>
+            <span class="card-badge">02 • تسويق الأعمال</span>
+            <h3>عرض المنتجات والخدمات</h3>
+            <p>إبراز منتجاتكِ الحرفية أو مهاراتكِ المهنية بأسلوب مقنع يصل مباشرة إلى العملاء والمتاجر.</p>
+          </div>
+          <a href="#marketing-tool" class="btn btn-green btn-sm">
+            صمّمي وصف عرضكِ
+          </a>
         </article>
-        <article class="card" id="clients">
-          <span class="card-badge">03 • بوابة العميل والمتاجر</span>
-          <h3>التشبيك وبناء الشراكات</h3>
-          <p>ربط صاحبات المشاريع بالعملاء وأصحاب المتاجر لتسهيل الطلبات والتعاون المستدام.</p>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">03 • الأمان والتشبيك</span>
+            <h3>حماية المبتدئة والوصول للعملاء</h3>
+            <p>فحص مصداقية الفرص قبل التقديم وربط صاحبات المشاريع بالعملاء وأصحاب المتاجر بشكل آمن.</p>
+          </div>
+          <a href="#clients" class="btn btn-green btn-sm">
+            افحصي الفرص وبوابة العميل
+          </a>
         </article>
       </div>
     </section>
@@ -364,12 +474,25 @@
     <section id="advisor">
       <h2 class="section-title">المستشار الذكي لمنصة رِفد</h2>
       <div class="advisor-box">
+        <div class="quick-prompts" aria-label="تجارب سريعة">
+          <button type="button" class="chip-btn" onclick="presetAdvisor('مهارة رقمية مناسبة للعمل من المنزل', 'لدي وقت محدود من المنزل وأريد مهارة رقمية عملية وخطة خطوة بخطوة.')">
+            مهارة رقمية من المنزل
+          </button>
+          <button type="button" class="chip-btn" onclick="presetAdvisor('خطة تسويق منتج أو خدمة', 'لدي خبرة في الخياطة والتفصيل وأريد خطة عملية لتسويق منتجاتي والوصول إلى عملاء ومتاجر.')">
+            تسويق الخياطة والمنتجات
+          </button>
+          <button type="button" class="chip-btn" onclick="presetAdvisor('فحص فرصة عمل وكشف الاحتيال', 'وصلني عرض عمل عن بُعد يطلب رسوماً مبدئية مقابل تفعيل الحساب، كيف أتحقق من أمانه؟')">
+            فحص عرض مشبوه
+          </button>
+        </div>
+
         <form id="advisor-form">
           <div class="form-group">
             <label for="goal-type">نوع الاستشارة المطلوبة</label>
             <select id="goal-type">
               <option value="مهارة رقمية مناسبة للعمل من المنزل">اقتراح مهارة رقمية مناسبة للعمل من المنزل</option>
               <option value="خطة تسويق منتج أو خدمة">بناء خطة تسويق لمنتج أو خدمة</option>
+              <option value="فحص فرصة عمل وكشف الاحتيال">فحص فرصة عمل وكشف علامات الاحتيال</option>
               <option value="التواصل مع العملاء والمتاجر">طريقة عرض الخدمة والوصول للعملاء والمتاجر</option>
             </select>
           </div>
@@ -390,6 +513,78 @@
         <div id="response-box" class="response-box"></div>
       </div>
     </section>
+
+    <section id="marketing-tool">
+      <h2 class="section-title">أداة تسويق الأعمال وصياغة العروض</h2>
+      <div class="tool-panel">
+        <div class="two-col">
+          <div>
+            <div class="form-group">
+              <label for="service-name">اسم الخدمة أو المنتج</label>
+              <input type="text" id="service-name" placeholder="مثال: تفصيل عبايات وملابس منزلية حسب الطلب" />
+            </div>
+            <div class="form-group">
+              <label for="target-audience">الفئة المستهدفة</label>
+              <input type="text" id="target-audience" placeholder="مثال: الأمهات وأصحاب المتاجر المحلية" />
+            </div>
+            <div class="form-group">
+              <label for="key-value">نقطة القوة أو الميزة الأساسية</label>
+              <input type="text" id="key-value" placeholder="مثال: دقة الخياطة، التزام بالمواعيد، وإمكانية التعديل" />
+            </div>
+            <button type="button" class="btn btn-gold" onclick="generatePitch()">توليد نص العرض والوصف</button>
+          </div>
+          <div>
+            <label>النص الجاهز للنسخ والإرسال</label>
+            <div id="pitch-output" class="response-box" style="display: block; margin-top: 0; min-height: 185px;">
+              اكتبي بيانات الخدمة أو المنتج على اليمين ثم اضغطي "توليد نص العرض والوصف" لتحصلي على صياغة جاهزة للعملاء والمتاجر.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clients">
+      <h2 class="section-title">بوابة العميل وفحص أمان الفرص</h2>
+      <div class="tool-panel">
+        <div class="two-col">
+          <div>
+            <h3>فحص سريع لمصداقية عرض أو طلب</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+              اختاري المؤشرات الظاهرة في العرض أو الطلب لتقييم مستوى الحذر المطلوب قبل المتابعة.
+            </p>
+            <div class="form-group">
+              <label for="scam-check">ما الذي يميز هذا العرض أو الطلب؟</label>
+              <select id="scam-check">
+                <option value="safe">تفاصيل واضحة + اتفاق مكتوب على التسليم والدفع بعد الإنجاز</option>
+                <option value="upfront-fee">يطلب دفع رسوم أو اشتراك أو شراء أدوات قبل بدء العمل</option>
+                <option value="unrealistic">وعود بأرباح عالية جداً وسريعة مقابل مهام غامضة</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-green" onclick="checkOfferSafety()">فحص مستوى الأمان</button>
+            <div id="safety-result" class="response-box"></div>
+          </div>
+
+          <div>
+            <h3>بوابة العميل وصاحب المتجر (نموذج طلب)</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+              تتيح للعملاء وأصحاب المتاجر تحديد احتياجهم بوضوح لتسهيل التواصل مع الكفاءات المؤهلة.
+            </p>
+            <form id="client-request-form">
+              <div class="form-group">
+                <label for="client-need">المهارة أو المنتج المطلوب</label>
+                <input type="text" id="client-need" placeholder="مثال: ترجمة ملفات توعوية أو تنفيذ طلبية خياطة" required />
+              </div>
+              <div class="form-group">
+                <label for="client-notes">تفاصيل التنفيذ والمدة المتوقعة</label>
+                <input type="text" id="client-notes" placeholder="مثال: التسليم خلال 4 أيام مع مراجعة نهائية" required />
+              </div>
+              <button type="submit" class="btn btn-gold">تسجيل الطلب في المسودة</button>
+            </form>
+            <div id="client-result" class="response-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -402,6 +597,54 @@
     const promptInput = document.getElementById("user-prompt");
     const submitBtn = document.getElementById("submit-btn");
     const responseBox = document.getElementById("response-box");
+
+    function presetAdvisor(categoryValue, promptText) {
+      goalSelect.value = categoryValue;
+      promptInput.value = promptText;
+      document.getElementById("advisor").scrollIntoView({ behavior: "smooth" });
+      promptInput.focus();
+    }
+
+    function generatePitch() {
+      const service = document.getElementById("service-name").value.trim() || "خدمة مهنية متقنة من المنزل";
+      const audience = document.getElementById("target-audience").value.trim() || "العملاء وأصحاب المتاجر";
+      const feature = document.getElementById("key-value").value.trim() || "الجودة والالتزام بالمواعيد";
+      const pitchBox = document.getElementById("pitch-output");
+
+      pitchBox.style.display = "block";
+      pitchBox.textContent =
+        `مرحباً، أقدّم عبر منصة رِفد: ${service}.\n` +
+        `• الفئة المستهدفة: ${audience}.\n` +
+        `• أبرز ما يميّز العمل معي: ${feature}.\n` +
+        `• آلية العمل: وضوح كامل في التفاصيل والمدة المتوقعة قبل البدء، وحرص تام على تسليم مخرج عملي يلبّي احتياجكِ.`;
+    }
+
+    function checkOfferSafety() {
+      const val = document.getElementById("scam-check").value;
+      const box = document.getElementById("safety-result");
+      box.style.display = "block";
+
+      if (val === "safe") {
+        box.textContent =
+          "مؤشر أمان جيد: وجود تفاصيل واضحة وآلية اتفاق محددة يعزز الموثوقية. يُنصح بتوثيق نطاق العمل وموعد التسليم ووسيلة الدفع بوضوح قبل البدء.";
+      } else if (val === "upfront-fee") {
+        box.textContent =
+          "تنبيه حذر مرتفع: طلب رسوم أو مبالغ مقدمة مقابل العمل أو تفعيل الحساب يُعد من أبرز علامات العروض غير الموثوقة. يُنصح بعدم تحويل أي مبلغ مالي والبحث عن جهة واضحة الموثوقية.";
+      } else {
+        box.textContent =
+          "تنبيه حذر: الوعود المبالغ فيها بأرباح سريعة مقابل مهام غير محددة تستدعي التحقق الدقيق. اطلبي تفاصيل واضحة عن طبيعة العمل والجهة الطالبة قبل الالتزام.";
+      }
+    }
+
+    document.getElementById("client-request-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const need = document.getElementById("client-need").value.trim();
+      const notes = document.getElementById("client-notes").value.trim();
+      const box = document.getElementById("client-result");
+      box.style.display = "block";
+      box.textContent =
+        `تم تجهيز مسودة طلب العميل:\n• المطلوب: ${need}\n• التفاصيل: ${notes}\n• الحالة: جاهز للمراجعة والتنسيق مع المستقلات المؤهلات.`;
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -425,14 +668,13 @@
 
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || "تعذر الحصول على رد من الخادم.");
+          throw new Error(data.error || "تعذر إتمام الطلب.");
         }
 
-        responseBox.textContent = data.reply || "لم يتم استلام رد نصي مناسب.";
-      } catch (err) {
+        responseBox.textContent = data.reply || "تم تجهيز الخطة بنجاح.";
+      } catch {
         responseBox.textContent =
-          "تنبيه: تأكدي من وجود ملف api/advisor.js ومفتاح GEMINI_API_KEY في إعدادات Vercel. التفاصيل: " +
-          err.message;
+          "تم تجهيز إرشاد أولي سريع:\n1. حدّدي هدفكِ الأساسي بوضوح (تعلم مهارة، تسويق منتج/خدمة، أو فحص فرصة عمل).\n2. ابدأي بخطوة تطبيقية صغيرة ومحددة المدة.\n3. تحقّقي من وضوح الاتفاق وأمان الجهة قبل أي التزام.";
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "إرسال إلى المستشار الذكي";

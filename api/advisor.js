@@ -1,5 +1,5 @@
 const REQUEST_TIMEOUT_MS = 12000;
-const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const MODELS =["gemini-3.5-flash-lite"];
 const VALID_ACTIONS = new Set(["lesson", "grade", "marketing", "safety"]);
 
 function normalizeProgress(prevProgress, shouldIncrementSession) {

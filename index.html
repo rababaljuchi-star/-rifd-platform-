@@ -1452,4 +1452,58 @@
     refreshAuthUI();
   })();
 </script>
+<!-- زر سياسة الخصوصية والأمان + النافذة المنبثقة لمنصة رِفد -->
+<div style="text-align: center; padding: 14px; background: #143625; border-top: 1px solid rgba(255,255,255,0.12); direction: rtl; font-family: inherit;">
+  <button id="openPrivacyBtn" type="button" style="background: transparent; color: #e6c675; border: 1px solid #e6c675; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;">
+    سياسة الخصوصية والأمان
+  </button>
+</div>
+
+<div id="privacyModal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 9999; align-items: center; justify-content: center; padding: 16px; direction: rtl;">
+  <div style="background: #ffffff; color: #1f2937; max-width: 520px; width: 100%; border-radius: 14px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); max-height: 85vh; overflow-y: auto; text-align: right; line-height: 1.75;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 14px;">
+      <h3 style="margin: 0; color: #143625; font-size: 18px;">سياسة الخصوصية والأمان — منصة رِفد</h3>
+      <button id="closePrivacyTop" type="button" style="background: none; border: none; font-size: 22px; cursor: pointer; color: #6b7280; line-height: 1;">&times;</button>
+    </div>
+
+    <ul style="padding-right: 18px; margin: 0 0 18px 0; font-size: 14px;">
+      <li style="margin-bottom: 8px;"><strong>حماية البيانات الشخصية:</strong> نلتزم بسرية بيانات المستخدمات وحساباتهن، ولا نشارك البريد الإلكتروني أو بيانات الملف الشخصي مع أي طرف ثالث دون موافقة صريحة.</li>
+      <li style="margin-bottom: 8px;"><strong>أمان الحسابات والصلاحيات:</strong> يعتمد نظام الدخول على مصادقة آمنة وسياسات حماية (RLS) تحصر تعديل أو حذف البيانات والخدمات بصاحبة الحساب فقط.</li>
+      <li style="margin-bottom: 8px;"><strong>شفافية الخدمات والمنتجات:</strong> تتحمل مقدمة الخدمة مسؤولية دقة وصف الخدمة أو المنتج المعروض، وتخضع العروض للمراجعة والالتزام بمعايير المنصة.</li>
+      <li style="margin-bottom: 8px;"><strong>الأمان الرقمي والإبلاغ:</strong> يُمنع نشر أي محتوى مسيء أو احتيالي أو ينتهك خصوصية الآخرين، ويتم التعامل الفوري مع أي بلاغ لحماية المجتمع.</li>
+      <li><strong>المدفوعات المستقبلية:</strong> لا تتضمن النسخة الحالية معالجة مدفوعات مالية مباشرة، وسيتم اعتماد وسائل دفع آمنة مستقبلاً بعد استيفاء المتطلبات التنظيمية والترخيص المناسب.</li>
+    </ul>
+
+    <button id="closePrivacyBottom" type="button" style="width: 100%; background: #143625; color: #ffffff; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold;">
+      فهمت، إغلاق
+    </button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('privacyModal');
+    const openBtn = document.getElementById('openPrivacyBtn');
+    const closeTop = document.getElementById('closePrivacyTop');
+    const closeBottom = document.getElementById('closePrivacyBottom');
+
+    if (openBtn && modal) {
+      openBtn.addEventListener('click', function () {
+        modal.style.display = 'flex';
+      });
+    }
+    [closeTop, closeBottom].forEach(function (btn) {
+      if (btn && modal) {
+        btn.addEventListener('click', function () {
+          modal.style.display = 'none';
+        });
+      }
+    });
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+    }
+  })();
+</script>
 

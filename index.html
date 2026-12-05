@@ -1656,3 +1656,171 @@
     setTimeout(loadServices, 1200);
   })();
 </script>
+<!-- بوابة الخدمات والمنتجات الحقيقية + لوحة الإدارة لمنصة رِفد -->
+<section id="rifdRealHub" style="max-width: 720px; margin: 24px auto; padding: 18px; background: #ffffff; border: 1px solid #d1d5db; border-radius: 14px; direction: rtl; text-align: right; font-family: inherit;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px;">
+    <div>
+      <h3 style="margin: 0; color: #143625; font-size: 18px;">الخدمات والمنتجات المسجلة</h3>
+      <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">عروض حقيقية محفوظة ومرتبطة بقاعدة البيانات</p>
+    </div>
+    <button id="rifdOpenFormBtn" type="button" style="background: #143625; color: #e6c675; border: 1px solid #e6c675; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px;">
+      + أضيفي خدمتكِ أو منتجكِ
+    </button>
+  </div>
+
+  <form id="rifdServiceForm" style="display: none; background: #f9fafb; padding: 14px; border-radius: 10px; border: 1px solid #e5e7eb; margin-bottom: 18px;">
+    <input id="rifdTitle" type="text" required placeholder="عنوان الخدمة أو المنتج (مثال: خياطة ملابس منزلية وتفصيل)" style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;">
+    <input id="rifdCategory" type="text" required placeholder="التخصص (مثال: خياطة وتفصيل / ترجمة طبية / تصميم)" style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;">
+    <textarea id="rifdDesc" rows="3" required placeholder="تفاصيل الخدمة والمخرج النهائي للعميل..." style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;"></textarea>
+    <button type="submit" style="background: #143625; color: #ffffff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">
+      حفظ ونشر في المنصة
+    </button>
+  </form>
+
+  <div id="rifdServicesContainer" style="display: grid; gap: 12px;"></div>
+
+  <div id="rifdAdminBox" style="display: none; margin-top: 22px; padding: 14px; background: #fefce8; border: 1px solid #eab308; border-radius: 10px;">
+    <h4 style="margin: 0 0 8px 0; color: #854d0e; font-size: 16px;">لوحة تحكم الإدارة</h4>
+    <div id="rifdAdminList" style="display: grid; gap: 10px;"></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  (function () {
+    const ADMIN_EMAIL = 'rababaljuchi@gmail.com';
+    const SUPABASE_URL = 'https://wtxeifbnydntbgqrmlth.supabase.co';
+    const SUPABASE_ANON_KEY = 'ضع_مفتاح_anon_key_هنا';
+
+    const openBtn = document.getElementById('rifdOpenFormBtn');
+    const form = document.getElementById('rifdServiceForm');
+    const container = document.getElementById('rifdServicesContainer');
+    const adminBox = document.getElementById('rifdAdminBox');
+    const adminList = document.getElementById('rifdAdminList');
+
+    function resolveClient() {
+      if (window.sb && window.sb.from) return window.sb;
+      if (window.supabaseClient && window.supabaseClient.from) return window.supabaseClient;
+      if (window.client && window.client.from) return window.client;
+      if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'sb_publishable_DwQuLyFATQyiq1JqEsz54g_JkvWhbfy'; {
+        window.__rifdRealClient = window.__rifdRealClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        return window.__rifdRealClient;
+      }
+      return null;
+    }
+
+    openBtn.addEventListener('click', async function () {
+      const db = resolveClient();
+      if (!db) {
+        alert('يرجى إضافة مفتاح anon key في الكود لتفعيل الاتصال المباشر بقاعدة البيانات.');
+        return;
+      }
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) {
+        alert('يرجى تسجيل الدخول أولاً لإضافة خدمة أو منتج.');
+        return;
+      }
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const db = resolveClient();
+      if (!db) return;
+
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) {
+        alert('يرجى تسجيل الدخول أولاً.');
+        return;
+      }
+
+      const newService = {
+        provider_id: user.id,
+        title: document.getElementById('rifdTitle').value.trim(),
+        category: document.getElementById('rifdCategory').value.trim(),
+        description: document.getElementById('rifdDesc').value.trim(),
+        status: 'بانتظار المراجعة'
+      };
+
+      const { error } = await db.from('services').insert([newService]);
+      if (error) {
+        alert('تعذر حفظ الخدمة: ' + error.message);
+      } else {
+        form.reset();
+        form.style.display = 'none';
+        renderRealServices();
+      }
+    });
+
+    window.rifdSetStatus = async function (id, status) {
+      const db = resolveClient();
+      if (!db) return;
+      const { error } = await db.from('services').update({ status }).eq('id', id);
+      if (error) alert('تعذر تحديث الحالة: ' + error.message);
+      else renderRealServices();
+    };
+
+    window.rifdRemoveService = async function (id) {
+      const db = resolveClient();
+      if (!db) return;
+      if (!confirm('هل تريدين حذف هذا العنصر نهائياً؟')) return;
+      const { error } = await db.from('services').delete().eq('id', id);
+      if (error) alert('تعذر الحذف: ' + error.message);
+      else renderRealServices();
+    };
+
+    async function renderRealServices() {
+      const db = resolveClient();
+      if (!db) {
+        container.innerHTML = '<p style="color:#6b7280; font-size:13px; margin:0;">أدخلي مفتاح الربط في السكربت لعرض الخدمات المحفوظة من قاعدة البيانات.</p>';
+        return;
+      }
+
+      const { data: { user } } = await db.auth.getUser();
+      const isAdmin = Boolean(user && user.email === ADMIN_EMAIL);
+      adminBox.style.display = isAdmin ? 'block' : 'none';
+
+      const { data, error } = await db.from('services').select('*').order('created_at', { ascending: false });
+      if (error) {
+        container.innerHTML = '<p style="color:#b91c1c; font-size:13px; margin:0;">تعذر جلب البيانات: ' + error.message + '</p>';
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<p style="color:#6b7280; font-size:14px; margin:0;">لا توجد خدمات منشورة بعد.</p>';
+        if (isAdmin) adminList.innerHTML = '<p style="font-size:13px; color:#713f12; margin:0;">لا توجد عناصر للمراجعة حالياً.</p>';
+        return;
+      }
+
+      container.innerHTML = data.map(row => `
+        <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; background: #fcfdfc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="color:#143625; font-size:15px;">${row.title || 'خدمة'}</strong>
+            <span style="font-size:12px; padding:3px 10px; border-radius:999px; background:${row.status === 'معتمدة' ? '#dcfce7' : '#fef3c7'}; color:${row.status === 'معتمدة' ? '#166534' : '#92400e'};">
+              ${row.status || 'بانتظار المراجعة'}
+            </span>
+          </div>
+          <div style="font-size:13px; color:#4b5563; margin-top:6px;"><strong>التخصص:</strong> ${row.category || '-'}</div>
+          <div style="font-size:13px; color:#374151; margin-top:4px;">${row.description || ''}</div>
+        </div>
+      `).join('');
+
+      if (isAdmin) {
+        adminList.innerHTML = data.map(row => `
+          <div style="background:#ffffff; border:1px solid #fde047; border-radius:8px; padding:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong style="font-size:14px; color:#1f2937;">${row.title || 'خدمة'}</strong>
+              <span style="font-size:12px; color:#6b7280;"> (${row.status || 'بانتظار المراجعة'})</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${row.status !== 'معتمدة' ? `<button type="button" onclick="rifdSetStatus('${row.id}', 'معتمدة')" style="background:#15803d; color:#fff; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px;">اعتماد</button>` : ''}
+              <button type="button" onclick="rifdRemoveService('${row.id}')" style="background:#b91c1c; color:#fff; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:12px;">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    renderRealServices();
+  })();
+</script>

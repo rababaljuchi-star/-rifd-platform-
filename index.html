@@ -1506,12 +1506,41 @@
     }
   })();
 </script>
+<!-- بوابة الخدمات والمنتجات الحقيقية + لوحة الإدارة لمنصة رِفد -->
+<section id="rifdRealHub" style="max-width: 720px; margin: 24px auto; padding: 18px; background: #ffffff; border: 1px solid #d1d5db; border-radius: 14px; direction: rtl; text-align: right; font-family: inherit;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px;">
+    <div>
+      <h3 style="margin: 0; color: #143625; font-size: 18px;">الخدمات والمنتجات المسجلة</h3>
+      <p style="margin: 4px 0 0 0; font-size: 12px; color: #6b7280;">عروض حقيقية محفوظة ومرتبطة بقاعدة البيانات</p>
+    </div>
+    <button id="rifdOpenFormBtn" type="button" style="background: #143625; color: #e6c675; border: 1px solid #e6c675; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px;">
+      + أضيفي خدمتكِ أو منتجكِ
+    </button>
+  </div>
+
+  <form id="rifdServiceForm" style="display: none; background: #f9fafb; padding: 14px; border-radius: 10px; border: 1px solid #e5e7eb; margin-bottom: 18px;">
+    <input id="rifdTitle" type="text" required placeholder="عنوان الخدمة أو المنتج (مثال: خياطة ملابس منزلية وتفصيل)" style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;">
+    <input id="rifdCategory" type="text" required placeholder="التخصص (مثال: خياطة وتفصيل / ترجمة طبية / تصميم)" style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;">
+    <textarea id="rifdDesc" rows="3" required placeholder="تفاصيل الخدمة والمخرج النهائي للعميل..." style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;"></textarea>
+    <button type="submit" style="background: #143625; color: #ffffff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">
+      حفظ ونشر في المنصة
+    </button>
+  </form>
+
+  <div id="rifdServicesContainer" style="display: grid; gap: 12px;"></div>
+
+  <div id="rifdAdminBox" style="display: none; margin-top: 22px; padding: 14px; background: #fefce8; border: 1px solid #eab308; border-radius: 10px;">
+    <h4 style="margin: 0 0 8px 0; color: #854d0e; font-size: 16px;">لوحة تحكم الإدارة</h4>
+    <div id="rifdAdminList" style="display: grid; gap: 10px;"></div>
+  </div>
+</section>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   (function () {
     const ADMIN_EMAIL = 'rababaljuchi@gmail.com';
     const SUPABASE_URL = 'https://wtxeifbnydntbgqrmlth.supabase.co';
-    const SUPABASE_ANON_KEY = 'الصقي_المفتاح_هنا';
+    const SUPABASE_ANON_KEY ='sb_publishable_DwQuLyFATQyiq1JqEsz54g_JkvWhbfy';
 
     const openBtn = document.getElementById('rifdOpenFormBtn');
     const form = document.getElementById('rifdServiceForm');

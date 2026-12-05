@@ -1506,44 +1506,11 @@
     }
   })();
 </script>
-<!-- قسم إضافة خدمة + لوحة تحكم الإدارة لمنصة رِفد -->
-<section id="rifdServicesHub" style="max-width: 720px; margin: 24px auto; padding: 18px; background: #ffffff; border: 1px solid #d1d5db; border-radius: 14px; direction: rtl; text-align: right; font-family: inherit;">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px;">
-    <h3 style="margin: 0; color: #143625; font-size: 18px;">بوابة الخدمات والمنتجات المباشرة</h3>
-    <button id="toggleAddServiceBtn" type="button" style="background: #143625; color: #e6c675; border: 1px solid #e6c675; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px;">
-      + أضيفي خدمتكِ أو منتجكِ
-    </button>
-  </div>
-
-  <!-- نموذج إضافة خدمة (يظهر عند الضغط على الزر للمسجلات) -->
-  <form id="addServiceForm" style="display: none; background: #f9fafb; padding: 14px; border-radius: 10px; border: 1px solid #e5e7eb; margin-bottom: 18px;">
-    <p style="margin: 0 0 10px 0; font-size: 13px; color: #374151;">أدخلي تفاصيل الخدمة ليتم حفظها في قاعدة البيانات وعرضها للمراجعة:</p>
-    <input id="srvTitle" type="text" required placeholder="عنوان الخدمة (مثال: خياطة ملابس منزلية وتفصيل)" style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;">
-    <input id="srvCategory" type="text" required placeholder="التخصص (مثال: خياطة / تصميم / ترجمة / صناعة يدوية)" style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;">
-    <textarea id="srvDesc" rows="3" required placeholder="وصف الخدمة والمخرج النهائي للعملاء..." style="width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box;"></textarea>
-    <button type="submit" style="background: #143625; color: #ffffff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">
-      حفظ ونشر الخدمة
-    </button>
-  </form>
-
-  <!-- قائمة الخدمات المحفوظة من قاعدة البيانات -->
-  <div id="liveServicesList" style="display: grid; gap: 12px;">
-    <p style="color: #6b7280; font-size: 14px; margin: 0;">جاري تحميل الخدمات...</p>
-  </div>
-
-  <!-- لوحة تحكم الإدارة (تظهر فقط لحساب المديرة rababaljuchi@gmail.com) -->
-  <div id="adminPanelBox" style="display: none; margin-top: 22px; padding: 14px; background: #fefce8; border: 1px solid #eab308; border-radius: 10px;">
-    <h4 style="margin: 0 0 8px 0; color: #854d0e; font-size: 16px;">لوحة تحكم الإدارة (مراجعة واعتماد الخدمات)</h4>
-    <p style="margin: 0 0 12px 0; font-size: 13px; color: #713f12;">تظهر هذه اللوحة لكِ فقط بصفتكِ مديرة المنصة لمراجعة الخدمات واعتمادها أو حذف المخالف منها.</p>
-    <div id="adminServicesList" style="display: grid; gap: 10px;"></div>
-  </div>
-</section>
-
 <script>
   (function () {
     const ADMIN_EMAIL = 'rababaljuchi@gmail.com';
-    const client = window.sb || window.supabaseClient;
-    if (!client) return;
+    const SUPABASE_URL = 'https://wtxeifbnydntbgqrmlth.supabase.co';
+    const SUPABASE_ANON_KEY = '';
 
     const toggleBtn = document.getElementById('toggleAddServiceBtn');
     const form = document.getElementById('addServiceForm');
@@ -1551,46 +1518,78 @@
     const adminBox = document.getElementById('adminPanelBox');
     const adminListEl = document.getElementById('adminServicesList');
 
-    toggleBtn.addEventListener('click', async function () {
-      const { data: { user } } = await client.auth.getUser();
-      if (!user) {
-        alert('يرجى تسجيل الدخول أولاً لتتمكني من إضافة خدمة أو منتج.');
-        return;
+    function getClient() {
+      if (window.sb && window.sb.from) return window.sb;
+      if (window.supabaseClient && window.supabaseClient.from) return window.supabaseClient;
+      if (window.client && window.client.from) return window.client;
+      if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_ANON_KEY) {
+        window.__rifdClient = window.__rifdClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        return window.__rifdClient;
       }
-      form.style.display = form.style.display === 'none' ? 'block' : 'none';
-    });
+      return null;
+    }
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const { data: { user } } = await client.auth.getUser();
-      if (!user) return alert('يرجى تسجيل الدخول أولاً.');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', async function () {
+        const client = getClient();
+        if (!client) {
+          alert('لم يتم العثور على اتصال Supabase في الصفحة بعد.');
+          return;
+        }
+        const { data: { user } } = await client.auth.getUser();
+        if (!user) {
+          alert('يرجى تسجيل الدخول أولاً لتتمكني من إضافة خدمة أو منتج.');
+          return;
+        }
+        if (form) {
+          form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+      });
+    }
 
-      const payload = {
-        provider_id: user.id,
-        title: document.getElementById('srvTitle').value.trim(),
-        category: document.getElementById('srvCategory').value.trim(),
-        description: document.getElementById('srvDesc').value.trim(),
-        status: 'بانتظار المراجعة'
-      };
+    if (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const client = getClient();
+        if (!client) return;
 
-      const { error } = await client.from('services').insert([payload]);
-      if (error) {
-        alert('حدث خطأ أثناء حفظ الخدمة: ' + error.message);
-      } else {
-        alert('تم حفظ خدمتكِ بنجاح! وهي الآن بانتظار المراجعة.');
-        form.reset();
-        form.style.display = 'none';
-        loadServices();
-      }
-    });
+        const { data: { user } } = await client.auth.getUser();
+        if (!user) {
+          alert('يرجى تسجيل الدخول أولاً.');
+          return;
+        }
+
+        const payload = {
+          provider_id: user.id,
+          title: document.getElementById('srvTitle').value.trim(),
+          category: document.getElementById('srvCategory').value.trim(),
+          description: document.getElementById('srvDesc').value.trim(),
+          status: 'بانتظار المراجعة'
+        };
+
+        const { error } = await client.from('services').insert([payload]);
+        if (error) {
+          alert('حدث خطأ أثناء حفظ الخدمة: ' + error.message);
+        } else {
+          alert('تم حفظ خدمتكِ بنجاح! وهي الآن بانتظار المراجعة.');
+          form.reset();
+          form.style.display = 'none';
+          loadServices();
+        }
+      });
+    }
 
     window.rifdApproveService = async function (id) {
+      const client = getClient();
+      if (!client) return;
       const { error } = await client.from('services').update({ status: 'معتمدة' }).eq('id', id);
       if (error) alert('تعذر الاعتماد: ' + error.message);
       else loadServices();
     };
 
     window.rifdDeleteService = async function (id) {
+      const client = getClient();
+      if (!client) return;
       if (!confirm('هل أنتِ متأكدة من حذف هذه الخدمة؟')) return;
       const { error } = await client.from('services').delete().eq('id', id);
       if (error) alert('تعذر الحذف: ' + error.message);
@@ -1598,36 +1597,46 @@
     };
 
     async function loadServices() {
+      const client = getClient();
+      if (!client) {
+        if (listEl) {
+          listEl.innerHTML = '<p style="color:#6b7280; font-size:13px; margin:0;">بانتظار ربط عميل قاعدة البيانات — اضغطي على «+ أضيفي خدمتكِ أو منتجكِ» لبدء الاستخدام.</p>';
+        }
+        return;
+      }
+
       const { data: { user } } = await client.auth.getUser();
-      const isAdmin = user && user.email === ADMIN_EMAIL;
-      adminBox.style.display = isAdmin ? 'block' : 'none';
+      const isAdmin = Boolean(user && user.email === ADMIN_EMAIL);
+      if (adminBox) adminBox.style.display = isAdmin ? 'block' : 'none';
 
       const { data, error } = await client.from('services').select('*').order('created_at', { ascending: false });
       if (error) {
-        listEl.innerHTML = '<p style="color:#b91c1c; font-size:13px;">تعذر تحميل الخدمات حالياً.</p>';
+        if (listEl) listEl.innerHTML = '<p style="color:#b91c1c; font-size:13px;">تعذر تحميل الخدمات: ' + error.message + '</p>';
         return;
       }
 
       if (!data || data.length === 0) {
-        listEl.innerHTML = '<p style="color:#6b7280; font-size:14px;">لا توجد خدمات مضافة بعد. كوني أول من يضيف خدمته!</p>';
-        if (isAdmin) adminListEl.innerHTML = '<p style="font-size:13px; color:#713f12;">لا توجد طلبات للمراجعة حالياً.</p>';
+        if (listEl) listEl.innerHTML = '<p style="color:#6b7280; font-size:14px;">لا توجد خدمات مضافة بعد. كوني أول من يضيف خدمته!</p>';
+        if (isAdmin && adminListEl) adminListEl.innerHTML = '<p style="font-size:13px; color:#713f12;">لا توجد طلبات للمراجعة حالياً.</p>';
         return;
       }
 
-      listEl.innerHTML = data.map(item => `
-        <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; background: #fcfdfc;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:#143625; font-size:15px;">${item.title || 'خدمة بدون عنوان'}</strong>
-            <span style="font-size:12px; padding:3px 10px; border-radius:999px; background:${item.status === 'معتمدة' ? '#dcfce7' : '#fef3c7'}; color:${item.status === 'معتمدة' ? '#166534' : '#92400e'};">
-              ${item.status || 'بانتظار المراجعة'}
-            </span>
+      if (listEl) {
+        listEl.innerHTML = data.map(item => `
+          <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; background: #fcfdfc;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="color:#143625; font-size:15px;">${item.title || 'خدمة بدون عنوان'}</strong>
+              <span style="font-size:12px; padding:3px 10px; border-radius:999px; background:${item.status === 'معتمدة' ? '#dcfce7' : '#fef3c7'}; color:${item.status === 'معتمدة' ? '#166534' : '#92400e'};">
+                ${item.status || 'بانتظار المراجعة'}
+              </span>
+            </div>
+            <div style="font-size:13px; color:#4b5563; margin-top:6px;"><strong>التخصص:</strong> ${item.category || '-'}</div>
+            <div style="font-size:13px; color:#374151; margin-top:4px;">${item.description || ''}</div>
           </div>
-          <div style="font-size:13px; color:#4b5563; margin-top:6px;"><strong>التخصص:</strong> ${item.category || '-'}</div>
-          <div style="font-size:13px; color:#374151; margin-top:4px;">${item.description || ''}</div>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
-      if (isAdmin) {
+      if (isAdmin && adminListEl) {
         adminListEl.innerHTML = data.map(item => `
           <div style="background:#ffffff; border:1px solid #fde047; border-radius:8px; padding:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
             <div>
@@ -1644,6 +1653,6 @@
     }
 
     loadServices();
+    setTimeout(loadServices, 1200);
   })();
 </script>
-

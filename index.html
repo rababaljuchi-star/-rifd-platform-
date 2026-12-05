@@ -1702,7 +1702,7 @@
       if (window.sb && window.sb.from) return window.sb;
       if (window.supabaseClient && window.supabaseClient.from) return window.supabaseClient;
       if (window.client && window.client.from) return window.client;
-      if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'sb_publishable_DwQuLyFATQyiq1JqEsz54g_JkvWhbfy'; {
+      if (window.supabase && typeof window.supabase.createClient === 'function' && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !=='sb_publishable_DwQuLyFATQyiq1JqEsz54g_JkvWhbfy'; {
         window.__rifdRealClient = window.__rifdRealClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         return window.__rifdRealClient;
       }

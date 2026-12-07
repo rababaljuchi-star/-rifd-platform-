@@ -454,7 +454,8 @@
       border-top: 2px solid var(--gold-light);
       background: var(--white);
     }
-  </style>
+  </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 <body>
   <header class="topbar">
@@ -1365,9 +1366,14 @@
   </div>
 </div>
 
-<script>
-  (function () {
+<script> src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+ <script>
+
+(function () {
+ 
     const SUPABASE_URL = "https://qlexsbctamynummltdmk.supabase.co";
+
     const SUPABASE_ANON_KEY = "sb_publishable_DwQuLyFATQyiq1JqEsz54g_JkvWhbfy";
 
     if (!window.supabase || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("ضع_المفتاح")) {
